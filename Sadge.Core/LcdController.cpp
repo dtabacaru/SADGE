@@ -175,6 +175,8 @@ void LcdController::HandleLcdcWrite()
 
   if (mEnabled && !enabled)
   {
+    SetStatMode(Modes::MODE_0_HBLANK);
+    mCurrMode = Modes::MODE_0_HBLANK;
     mDisabledCycleCount = 0;
     mWLY = 0;
     mLY = 0;
@@ -182,8 +184,6 @@ void LcdController::HandleLcdcWrite()
 
   if (!mEnabled && enabled)
   {
-    SetStatMode(Modes::MODE_0_HBLANK);
-    mCurrMode = Modes::MODE_0_HBLANK;
     mNextMode = Modes::MODE_3_DRAW;
     mRemainingModeCycles = 80;
     mFrameCycleCount = 0;

@@ -41,7 +41,7 @@ Status Cpu::SetRom(const std::filesystem::path& rom_path, std::vector<uint8_t> r
 
 void Cpu::InitBanks()
 {
-  mNumRomBanks = m_rom.size() / BANK_SIZE;
+  mNumRomBanks = ceil(m_rom.size() / static_cast<double>(BANK_SIZE));
   mRomBanks = std::vector<std::vector<uint8_t>>(mNumRomBanks);
 
   for (int rom_bank_num = 0; rom_bank_num < mNumRomBanks; rom_bank_num += 1)

@@ -12,7 +12,7 @@ constexpr static auto W_RATE = T_RATE / 2;
 
 constexpr static uint32_t AUDIO_BITS = 16;
 constexpr static uint32_t A_RATE = 48000; // Hz
-constexpr static uint32_t NUM_SAMPLE = 98304; // @ W Rate = 196608 T cycles = 2.8 frames
+constexpr static uint32_t NUM_SAMPLE = 49152; // @ W Rate = 98304 T cycles = 1.4 frames
 constexpr static uint8_t  AUDIO_CHANNELS = 2;
 constexpr static uint64_t NUM_SUB_SAMPLE = static_cast<uint64_t>(NUM_SAMPLE * (A_RATE / W_RATE)) * 2; // * 2 for stereo
 

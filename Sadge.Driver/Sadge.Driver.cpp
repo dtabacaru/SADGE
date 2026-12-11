@@ -216,7 +216,7 @@ void CheckButtons()
 #pragma endregion
 
 #pragma region AUDIO
-constexpr static uint32_t AUDIO_STREAM_BUF_SIZE = NUM_SUB_SAMPLE / 8;
+constexpr static uint32_t AUDIO_STREAM_BUF_SIZE = NUM_SUB_SAMPLE;
 
 std::vector<short> audioBuf;
 std::mutex audioBufLock;
@@ -242,6 +242,15 @@ void PlayAudio(std::array<short, NUM_SUB_SAMPLE>& buf)
 	std::lock_guard<std::mutex> lock(audioBufLock);
 
 	audioBuf.insert(audioBuf.end(), buf.begin(), buf.end());
+
+	if (!streamPlaying)
+	{
+		if (audioBuf.size() == NUM_SUB_SAMPLE * 2)
+		{
+			PlayAudioStream(stream);
+			streamPlaying = true;
+		}
+	}
 }
 #pragma endregion
 
@@ -355,8 +364,6 @@ int main(int num_args, char* args[])
 
 		gameboyCpu.SetFrameCallback(DrawFrame);
 		gameboyCpu.SetAudioCallback(PlayAudio);
-
-		PlayAudioStream(stream);
 
 		gameboyCpu.Run();
 
