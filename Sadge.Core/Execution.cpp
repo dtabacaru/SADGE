@@ -126,13 +126,14 @@ void Cpu::WaitFrame()
   mFrameTime = mExeStopwatch.Elapsed();
   mExeStopwatch.Restart();
 
+  mCompensationTime = mFrameTime - expectedFrameTime;
+
   if (waitTime < -DRAG_WINDOW_DETECT_TIME)
   {
     mCompensationTime = 0;
     mAudioCtrl.ClearSamples();
   }
 
-  mCompensationTime = mFrameTime - expectedFrameTime;
   mLcdCtrl.UpdateFrameTime(mFrameTime);
   
   mTFrameCycles = 0;

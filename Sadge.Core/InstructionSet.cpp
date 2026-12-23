@@ -932,8 +932,8 @@ void Cpu::DAA()
 {
   if (!ReadFlag(FlagBitMask::Subtract))
   {
-    if (ReadFlag(FlagBitMask::Carry)     ||          mAF.H > 0x99) mAF.H += 0x60; 
-    if (ReadFlag(FlagBitMask::HalfCarry) || (mAF.H & 0x0f) > 0x09) mAF.H += 0x06;
+    if (ReadFlag(FlagBitMask::Carry)     ||  mAF.H         > 0x99) { mAF.H += 0x60; SetFlag(FlagBitMask::Carry); }
+    if (ReadFlag(FlagBitMask::HalfCarry) || (mAF.H & 0x0f) > 0x09)   mAF.H += 0x06;
   }
   else
   {
